@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h2>Answer the Questions</h2>
+
+<form method="POST">
+
+<div class="question-box">
+
+<p class="question">{{ question.question.replace('\n','<br>') | safe }}</p>
+
+<div class="options">
+
+{% for option in question.options %}
+
+<label class="option">
+<input type="radio" name="answer" value="{{ option }}"
+{% if selected_answer == option %}checked{% endif %}>
+{{ option }}
+</label>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<input type="hidden" name="q_index" value="{{ q_index }}">
+
+<div class="navigation">
+
+{% if q_index > 0 %}
+<button type="submit" name="action" value="prev">Previous</button>
+{% endif %}
+
+{% if q_index < total_questions - 1 %}
+<button type="submit" name="action" value="next">Next</button>
+{% else %}
+<button type="submit" name="action" value="submit">Submit</button>
+{% endif %}
+
+</div>
+
+</form>
+
+</div>
+</div>
+
+</body>
+</html>

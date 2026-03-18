@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Solutions</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>Correct Answers</h1>
+
+{% for q in questions %}
+
+<div class="question-box">
+
+<p class="question">{{ loop.index }}. {{ q.question }}</p>
+
+<p style="color:green; font-weight:bold;">
+Correct Answer: {{ q.answer }}
+</p>
+
+</div>
+
+{% endfor %}
+
+<a href="/quiz">
+<button>Try Quiz Again</button>
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

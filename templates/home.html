@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Python Quiz</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+    <div class="card">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='pythonLogo.png') }}">
+            <h2>PythonQuiz</h2>
+        </div>
+        <div class="content">
+            <div class="text">
+                <h1>Test Your Python Skills!</h1>
+                <p>Take our quick quiz to find out how well you know Python programming.</p>
+                <a href="/quiz">
+                    <button>Start Quiz</button>
+                </a>
+            </div>
+            <div class="image">
+                <img src="{{ url_for('static', filename='python.png') }}">
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+</body>
+</html>

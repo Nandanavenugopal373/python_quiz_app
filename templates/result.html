@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz Result</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1 class="result-title">Quiz Completed!</h1>
+
+<div class="result-content">
+
+<div class="score-circle">
+<h2>{{ score }}/5</h2>
+<p>Your Score</p>
+</div>
+
+<div class="result-details">
+
+<p class="correct">✔ Correct Answers: {{ score }}</p>
+
+<p class="wrong">✖ Wrong Answers: {{ 5 - score }}</p>
+
+<div class="result-buttons">
+
+<a href="/solutions">
+<button class="review-btn">Solutions</button>
+</a>
+
+<a href="/quiz">
+<button class="retry-btn">Try Again</button>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
